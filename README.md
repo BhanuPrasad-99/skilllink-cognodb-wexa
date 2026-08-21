@@ -1,4 +1,4 @@
-https://skilllink-cognodb-wexa.vercel.app?utm_source=chatgpt.com
+https://skilllink-cognodb-wexa.vercel.app
 
 # SkillLink — Freelance Talent & Referral Network
 
