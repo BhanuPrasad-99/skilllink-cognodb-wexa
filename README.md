@@ -127,5 +127,13 @@ Any free tier works well since this is a lightweight Node app with no build step
 
 ## Screenshots
 
-_Add screenshots here after running the app locally or against your deployed instance: the Projects view,
-the Candidates ranking view, the Freelancer detail view, and the Referral Path view._
+<img width="960" height="479" alt="image" src="https://github.com/user-attachments/assets/adb18b12-2364-4c67-81b7-bc58c2e20a35" />
+<img width="959" height="443" alt="image" src="https://github.com/user-attachments/assets/ef574022-542b-4711-a796-b4e6afa1d978" />
+<img width="959" height="426" alt="image" src="https://github.com/user-attachments/assets/af32666f-556a-47a8-b600-d24f80dd9b55" />
+<img width="959" height="461" alt="image" src="https://github.com/user-attachments/assets/2199077d-d5d0-4b0b-a786-89d678530b2f" />
+<img width="959" height="470" alt="image" src="https://github.com/user-attachments/assets/9eff28e1-623d-4e89-923c-18c27348aeb4" />
+
+
+
+
+
