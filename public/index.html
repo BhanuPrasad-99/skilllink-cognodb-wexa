@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SkillLink — Talent &amp; Referral Graph</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span>SkillLink</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="projects">Projects</button>
+      <button class="tab" data-view="freelancers">Freelancers</button>
+      <button class="tab" data-view="path">Referral Path</button>
+      <button class="tab" data-view="network">Network Graph</button>
+    </nav>
+    <div class="db-status" id="dbStatus">checking DB…</div>
+  </header>
+
+  <div class="stats-bar" id="statsBar"></div>
+
+  <main id="app">
+    <section id="view-projects" class="view active">
+      <div class="view-head">
+        <h1>Open Projects</h1>
+        <p class="sub">Pick a project to find matching freelancers — ranked by skill match and referral trust.</p>
+      </div>
+      <div id="projectsList" class="grid"></div>
+    </section>
+
+    <section id="view-candidates" class="view">
+      <div class="view-head">
+        <button class="back" data-back="projects">← Back to projects</button>
+        <h1 id="candidatesTitle">Candidates</h1>
+        <p class="sub" id="candidatesSub"></p>
+      </div>
+      <div id="candidatesList" class="grid"></div>
+      <button class="cypher-toggle" data-cypher="candidates">{ } View Cypher</button>
+      <pre class="cypher-box hidden" id="cypher-candidates"></pre>
+    </section>
+
+    <section id="view-freelancers" class="view">
+      <div class="view-head">
+        <h1>Freelancers</h1>
+        <p class="sub">Every freelancer in the network, with skills and track record.</p>
+      </div>
+      <div id="freelancersList" class="grid"></div>
+    </section>
+
+    <section id="view-freelancer-detail" class="view">
+      <div class="view-head">
+        <button class="back" data-back="freelancers">← Back to freelancers</button>
+        <h1 id="fDetailName">Freelancer</h1>
+      </div>
+      <div id="fDetailBody" class="detail-body"></div>
+    </section>
+
+    <section id="view-path" class="view">
+      <div class="view-head">
+        <h1>Referral Trust Path</h1>
+        <p class="sub">Find the shortest chain of referrals connecting two freelancers — a graph-native traversal.</p>
+      </div>
+      <div class="path-form">
+        <select id="fromSelect"></select>
+        <span class="arrow">→</span>
+        <select id="toSelect"></select>
+        <button id="findPathBtn">Find path</button>
+      </div>
+      <div id="pathResult"></div>
+      <button class="cypher-toggle" data-cypher="referralPath">{ } View Cypher</button>
+      <pre class="cypher-box hidden" id="cypher-referralPath"></pre>
+    </section>
+
+    <section id="view-network" class="view">
+      <div class="view-head">
+        <h1>Network Graph</h1>
+        <p class="sub">The full referral trust network. Drag nodes, scroll to zoom — this is the graph the queries above are traversing.</p>
+      </div>
+      <div class="graph-toggle">
+        <button class="graph-btn active" data-graph="referral">Referral Network</button>
+        <button class="graph-btn" data-graph="skill">Skill Network</button>
+      </div>
+      <div id="graphContainer" class="graph-container"></div>
+    </section>
+  </main>
+
+  <div id="emptyState" class="empty-state hidden">
+    <p>No results found.</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
